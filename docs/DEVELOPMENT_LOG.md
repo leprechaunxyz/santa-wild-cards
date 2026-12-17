@@ -21,3 +21,12 @@ All entries are append-only. Record the date, source revision, files changed, be
 - Attempted to retrieve the ZIP binary for extraction; the available GitHub/web fetch path did not provide a downloadable binary in this execution environment.
 - No application source was changed; no build or runtime verification was possible. The source archive remains preserved.
 - Blocker: need ZIP bytes available in a file-capable execution environment to inspect/extract the actual application before building. Do not substitute a speculative rewrite.
+
+
+## 2026-12-17 — User correction: maze corridor is the trace path
+- User reviewed the ChatGPT draft preview and rejected the trace UI because it displayed a separate numbered route/polyline over a maze graphic.
+- Clarification: the traversable corridor of the maze itself is the path to trace. The player must navigate the corridor from entrance to exit; maze walls define invalid movement.
+- Do not render a separate dashed/highlighted route, floating numbered-node sequence, or any second path layer that sits on top of the maze and substitutes for navigating it.
+- Keep the timed three-second challenge and player-vs-AI race; faster successful solver receives first creature pick.
+- Updated the product specification and implementation status to capture this explicit correction.
+- Verification: documentation write only. The corrected interactive maze has not yet been implemented or tested; prior preview remains rejected and non-compliant.
