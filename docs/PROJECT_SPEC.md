@@ -148,3 +148,15 @@ The Notion page contains historical material from the former memory-matching des
 - Current ATK/HP/SPD automatic battle rules supersede older DEF/intervention notes.
 - Current Level Select UI revision (20 visible levels, no pagination) supersedes older UI pagination instructions, while campaign design remains 50 levels.
 - If two current dated instructions conflict and no clear precedence exists, stop and record the conflict rather than guessing.
+
+
+## 14. User clarification — maze is the path (2026-12-17)
+
+This clarification supersedes any interpretation of the trace challenge as a separate route graphic layered over a maze.
+
+- The maze's traversable corridor IS the route. The player traces through the corridor from its entrance to its exit.
+- Do not draw a separate highlighted/dashed route over the maze, a numbered-node sequence floating on top of it, or a second trace graphic that the player follows instead of navigating the maze.
+- Maze walls and corridor geometry must define the valid path. The player's continuous pointer/finger movement is evaluated against the corridor; leaving the corridor or crossing walls is invalid.
+- The visual should read as one coherent maze puzzle, not a maze background with an unrelated trace path superimposed on it.
+- Preserve the timed challenge and AI race. The faster successful solver chooses a creature first.
+- Any numbered markers, if retained in a future revision, must be integrated into the maze's actual corridor/navigation design and must not create a separate overlaid route. Do not assume numbered waypoints are required without checking the latest user-approved direction.
