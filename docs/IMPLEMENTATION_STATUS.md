@@ -57,3 +57,14 @@ Implemented means code exists. Verified means a reproducible test or direct exec
 - Rebuild the ChatGPT preview with the approved staged deal/countdown/trace choreography and the broader agreed game flow.
 - Current verification state at documentation update: requirements recorded; new preview still being authored. No production source build, Verse8 test, or deployment claimed.
 - Discord logging: no connected Discord messaging integration was discoverable in this session; do not claim a Discord post.
+
+
+## 2026-12-17 — Game UI direction correction (Notion reference review)
+- Reviewed the supplied BID LINE screenshots embedded in the Santa's Wild Cards Notion source page. The reference direction is a dark, atmospheric, scene-based game UI: central focal composition, dramatic lighting, ornamental layered framing, prominent creature art, compact structured HUD, and large tactile controls.
+- Adapt the reference to Santa's Wild Cards: winter-fantasy environment, ice/frosted metal instead of wood, midnight/navy dark surfaces, restrained gold and seasonal red accents. Do not copy auction branding, labels, coins, bid controls, or auction mechanics.
+- Correct the overall design model: this is a game, not a website. Remove persistent website header/navigation and generic dashboard/page layouts. Build each screen as an in-world game scene; gameplay HUD is contextual and absent from the home menu.
+- Apply dimensional material treatment to panels and buttons: layered bevels, inset highlights, directional shadows, scene lighting, and clear pressed/disabled states. Avoid thin one-pixel borders and flat generic cards.
+- Keep the approved home-menu composition/sizing locked. Settings must be a functional in-game menu; How to Play must be an illustrated field guide. Back button is red, dimensional, and bottom-left on Level Select, How to Play, and Settings.
+- Latest dated Notion UI revision: current Level Select prototype shows Levels 1–20 only, without pagination controls or page-count labels; campaign remains 50 levels and sequential progression. This supersedes the older pagination instruction for the current screen.
+- Preserve later gameplay overrides: 2D animated Santa hand and maze corridor as the only trace path (no separate route overlay or numbered nodes).
+- Status: design direction documented; visual implementation and screenshot review remain pending. No production source build or deployment claimed.
