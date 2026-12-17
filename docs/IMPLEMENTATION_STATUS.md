@@ -41,3 +41,13 @@ These are prototype limitations, not claims about the contents of the source ZIP
 
 ## Verification policy
 Implemented means code exists. Verified means a reproducible test or direct execution confirms it. A visual mock, clickable placeholder, or saved UI state is not proof of a working system.
+
+
+## 2026-12-17 — Source archive retrieval investigation
+- Confirmed the repository is public and the archive blob is present on `main` (12,315,517 bytes; blob SHA `e0a51c8aa56b54a00a189f9d6262b19a453afeb8`).
+- Retrieved the archive through GitHub's file API in Base64 form (16,694,371 characters), proving the repository connector can read the blob.
+- Created branch `source-import` from `main` to keep any extracted source separate from the preserved archive.
+- Added `.github/workflows/import-source-archive.yml` to extract the ZIP and publish its contents on `source-import` using a public GitHub-hosted runner. The workflow has not executed: GitHub reports zero workflow runs for the commit, and the available connector exposes no workflow-dispatch action.
+- The current execution environment still has no path to transfer the returned Base64 payload into the local filesystem; the web and container download route rejected the raw ZIP URL.
+- No archive extraction, source inspection, application build, runtime preview, tests, or deployment has been completed. The archive remains unchanged.
+- Next step: obtain a supported binary handoff or a successful workflow run, then inspect the extracted source before changing application code.
