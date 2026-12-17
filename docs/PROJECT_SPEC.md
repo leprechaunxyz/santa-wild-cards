@@ -209,3 +209,19 @@ The supplied Notion screenshots are the visual reference basis. They show a dark
 - Auction-specific visual language or mechanics copied from BID LINE references.
 - Random snowflake/particle clutter or fake decorative effects that obscure the scene.
 - Reintroducing the old numbered route overlay or 3D hand.
+
+
+## 17. Trace choreography — automatic card deal to 40% maze panel (2026-12-17)
+
+This requirement supersedes prototype behavior that inserts a manual Prepare to Trace / Start Trace button.
+
+- Round start triggers the 2D Santa hand card-deal animation automatically. Two face-up creature cards slide naturally into the arena and settle; no user input is required to reveal them.
+- After the card settle animation, the trace panel automatically rises from the bottom and settles at approximately 40% of viewport height. It must be a substantial bottom panel, not a small footer.
+- The maze is fully visible inside this panel. Mark only Point 1 (entrance) and Point 2 (destination). The player continuously drags/touches through connected maze corridors from Point 1 to Point 2.
+- Maze corridors themselves are the only valid path; walls reject movement. No separate solution line, dashed route, route overlay, or intermediate numbered nodes.
+- Countdown/challenge start is automatic and part of the animation choreography. No manual confirmation or tap-to-continue gate at any stage.
+- Mobile touch input is a first-class acceptance requirement.
+
+Explicitly prohibited: “PREPARE TO TRACE” button, “START TRACE” button, any manual control between card deal and trace panel, and any intermediate path nodes/overlay.
+
+Acceptance: player can start a round and touch nothing; cards slide in and settle; the bottom trace panel rises to ~40%; Point 1 and Point 2 are obvious; continuous drag through open corridors reaches Point 2; wall crossing is rejected.
