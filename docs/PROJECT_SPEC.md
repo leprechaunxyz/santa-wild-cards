@@ -1,0 +1,150 @@
+# Santa's Wild Cards — Product & Gameplay Specification
+
+**Authority:** Notion source of truth, page [SANTA'S WILD CARDS](https://app.notion.com/p/4260395a75c6818ca1b5e44a8b332d2d).  
+**Captured:** 2026-12-17.  
+**Rule:** Newer dated user-approved revisions override older conflicting notes. Distinguish approved rules, proposals, implementation, and verified behaviour.
+
+## 1. Product direction
+
+Santa's Wild Cards is a competitive creature-card drafting game. In the current MVP, the player competes against an AI. Five timed maze-tracing draft rounds determine first choice between two face-up creature cards. Each side receives five creatures, arranges a lineup, and fights an automatic five-matchup battle.
+
+The former Recall Duel memory-matching concept is superseded. Do not reintroduce the 4×6 memory board, matching pairs, memorisation timer, tile-reveal turn loop, or memory-based recruiting.
+
+## 2. Core level loop
+
+1. Enter Tournament opens Level Select.
+2. Level 1 starts unlocked. Level N+1 unlocks only after beating Level N. Progress persists.
+3. A selected level begins a five-round draft.
+4. Each draft round presents two face-up creatures and their combat stats to both sides.
+5. Player and AI attempt the same maze/sigil trace. The faster successful tracer chooses first; the other receives the remaining creature. Each side receives exactly one card per round.
+6. After five rounds, each side has five creatures. The player arranges their lineup; the AI independently arranges its lineup.
+7. Five sequential one-on-one matchups play automatically. The level result is based on matchup wins.
+8. A level win unlocks only the next level. A loss leaves the next level locked and permits retry.
+
+## 3. Mandatory draft choreography
+
+1. Prominent animated round-start announcement.
+2. A real 3D Santa hand enters and physically deals/throws two face-up creature cards. Do not fake this with emoji, flat icons, SVG hands, or CSS.
+3. Cards land, settle, and reveal identity and stats.
+4. Only after cards settle, the trace panel visibly slides upward from below the play area.
+5. Trace panel occupies approximately the lower 40% of available screen without obscuring card faces or key stats.
+6. Show TRACE STARTS IN 3–2–1, then a three-second trace challenge.
+7. Resolve trace, slide panel down and out, then animate cards to permanent Home/Away positions.
+8. Repeat for all five rounds; round five proceeds to lineup.
+
+The beats are sequential; do not overlap the initial deal and trace-panel entrance.
+
+## 4. Trace challenge
+
+- Square, compact, maze-like route with corridors and turns; not a rectangular zigzag.
+- Route points are visibly numbered in correct sequence and readable on mobile.
+- Three-second input window after the 3–2–1 pre-start countdown.
+- Current UI revision requires a horizontal time bar after countdown, draining across three seconds and changing green → yellow/orange → red.
+- Timer display and valid input window must be synchronized.
+- Higher levels progressively increase maze complexity/number of route points.
+
+## 5. Creature roles and asset registry
+
+Roles describe combat function, not creature identity. Each role contains three approved Nine Chronicles asset tags. Preserve tags exactly.
+
+| Role | Function | Approved 9C asset tags |
+|---|---|---|
+| Tank | Durable and defensive | `boar_demon_mace`, `boar_chief`, `boar_undead_mage` |
+| Assassin | Fast, focused damage | `ghost_knight_gold`, `treant_dryad`, `scarecrow_dark_witch` |
+| Heavy | Slow, high-impact attacks | `ogre_club`, `ogre_warrior_woman`, `scarecrow_ice_warrior` |
+| Ranger | Ranged damage | `ogre_archer`, `hela_phantom`, `treant_scorpion` |
+| Support | Healing or team buffs | `fairy`, `fairy_ice`, `fairy_midnight` |
+| Agile | Evasion and counter-attacks | `fox_warrior_daggers`, `lizard_warrior_spear`, `neko_boy_demon_armor` |
+
+**Total:** 18 assets, six archetypes, three assets per archetype.
+
+Creature identity, portrait, sprite, and animation references must be modular in an asset registry so art can change without changing combat rules.
+
+### Stat policy
+
+- The latest current gameplay direction explicitly names ATK, HP, and SPD as combat attributes.
+- ATK influences outgoing damage; HP determines survivability; SPD influences combat effectiveness/damage/initiative.
+- Visible attack cadence must still alternate left → right → left → right while both creatures live. SPD must not cause repeated consecutive attacks from one side.
+- Do not add DEF to the current UI/stat model unless the user approves it. Older technical notes mention DEF and a provisional formula; those notes conflict with the newer current gameplay rules and are not an approved current balance spec.
+- Exact per-creature numerical values and role-specific scaling are not yet approved. Do not invent final numbers. Propose and label balance values as test data until playtested and approved.
+- Higher levels use stronger enemy teams. Scaling must be deterministic, documented, and testable.
+
+## 6. Lineup and battle
+
+- Player arranges their five creatures in deployment order.
+- AI independently arranges its own five creatures.
+- One active creature per side at a time in a strict 2D side-view arena.
+- Both full-body creatures stand on the same ground plane, face one another, and share scale/camera perspective.
+- Combat is automatic; no manual Block, Parry, Dodge, Counter, or other intervention controls in the current direction.
+- Attacks visibly alternate sides while both are alive.
+- Health bars and damage feedback communicate hits.
+- Defeated creature receives a clear defeat/fall/exit animation. The next creature enters from its own side.
+- After five matchups, level result is determined by matchup wins. No result may be awarded merely because a button was clicked; derive it from combat state.
+
+## 7. Synergies — proposal, not approved balance
+
+Notion contains an assistant-owned first-pass proposal for playtesting, not user sign-off:
+- Tank + Ranger: while Tank lives, Ranger takes 10% less damage.
+- Assassin + Support: while Support lives, Assassin gains 10% attack speed.
+- Heavy + Agile: after Agile is deployed, Heavy's next successful hit deals 15% bonus damage.
+
+Treat these as unapproved tuning proposals. Do not silently ship them as accepted balance. Validate compatibility with the current automatic combat rules before implementation.
+
+## 8. Campaign and current Level Select UI
+
+- Campaign design contains 50 sequential levels.
+- Current UI revision exposes only Levels 1–20; do not show pagination or Levels 21–50 yet.
+- Level 1 unlocked by default; sequential unlock only.
+- Completed, playable, and locked states must be visually distinct; progress persists.
+
+## 9. UI and art direction
+
+- Mature dark winter-fantasy game interface; deep navy/charcoal, restrained icy blue and gold/brass accents.
+- Dimensional ice/metal materials, layered bevels, inset highlights, directional shadows, controlled lighting.
+- Avoid generic web-dashboard styling, thin flat outlines, fake snow particles, and random decorative clutter.
+- Mobile-first hierarchy and readable tap targets.
+- Preserve the approved home-menu composition and sizing. Remove the global website-style top bar everywhere; do not replace it.
+- Settings is a real in-game menu with master/music/effects volume and mute controls. Only expose settings that actually work.
+- How to Play is an in-game field guide, not a web article.
+- Purposeful entrance, transition, and interaction animations across menu, level select, settings, guide, draft, lineup, battle, result, and pause. Respect reduced-motion preferences where supported.
+- Use production-quality creature art and animation from the approved asset sources. Do not claim placeholder art is final.
+
+## 10. Latest UI revision (2026-12-17)
+
+- Level Select displays exactly 20 levels; remove Previous/Next and page/count labels.
+- Back button bottom-left, red and dimensional, on Level Select, How to Play, and Settings. Remove Level Select's top-right Exit.
+- Settings content scrolls vertically inside its own area when necessary.
+- Trace puzzle is square and maze-like with sequential numbered points.
+- After 3–2–1, show a synchronized horizontal three-second green-to-red timer bar.
+- Add purposeful animations across every screen.
+- Preserve the approved home composition and unrelated gameplay rules.
+
+## 11. Platform and cost constraints
+
+- Target: Verse8 / Agent8, mobile-browser-first and desktop-browser-supported.
+- Zero-cost operation is a user requirement. Do not add paid hosting, databases, third-party services, subscriptions, or usage charges.
+- Verse8 managed GameServer is the preferred architecture only if the actual account allowance supports the required online gameplay at no cost. Verify before committing.
+- Keep deterministic gameplay rules in a shared TypeScript module where the project structure permits.
+- For online play, server owns authoritative state, validates every action, and protects hidden information. Client animations are presentation only.
+- Local AI play must not require an online account.
+- Do not claim multiplayer/server architecture is implemented until it is built and tested on the target platform.
+
+## 12. Acceptance gates
+
+- Complete five-round draft with correct race outcome and exactly one card per side per round.
+- Required staged deal/trace choreography, including real 3D hand asset or explicitly tracked dependency.
+- Ordered maze tracing with collision/path validation and synchronized three-second timer.
+- Correct five-creature lineups, independently generated AI lineup, and deterministic combat simulation.
+- Alternating attack cadence, stat-derived damage, defeat/replacement, matchup wins, and sequential level unlock.
+- All screens navigate correctly; settings controls actually affect audio.
+- Persistent progression.
+- Mobile layout, touch, orientation, background/resume, and reduced-motion checks.
+- Distinguish implementation from verified behaviour in all reports.
+
+## 13. Conflict-resolution rule
+
+The Notion page contains historical material from the former memory-matching design and older combat proposals. For current implementation, use the newest dated revisions and the "CURRENT IMPLEMENTATION SOURCE OF TRUTH" section. In particular:
+- Timed maze-tracing draft replaces memory matching.
+- Current ATK/HP/SPD automatic battle rules supersede older DEF/intervention notes.
+- Current Level Select UI revision (20 visible levels, no pagination) supersedes older UI pagination instructions, while campaign design remains 50 levels.
+- If two current dated instructions conflict and no clear precedence exists, stop and record the conflict rather than guessing.
