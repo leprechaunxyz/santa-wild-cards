@@ -1,0 +1,45 @@
+# Requirements and Conventions
+
+- Keep the current game as a browser-based single-page experience.
+- Use Vite to serve and build the root `index.html`.
+- Official game branding is Santa's Wild Cards across the browser title, install manifest, main menu, and battle-facing UI.
+- Main navigation is React-backed and separates Choose Your Match, AI Duel settings, Local Duo, and Online Duo; the three match cards have immediate exclusive selected states, AI options remain exclusive to AI Duel setup, and Back/Start actions are balanced at opposite ends of one footer row.
+- Major destinations have browser-history-backed hash routes; Back returns through prior setup/content pages, while active-match Back is intercepted by the existing exit confirmation.
+- Route actions that replace the React navigation shell with legacy game screens run in a layout effect so the intermediate empty React route is not painted.
+- The main-menu brand, tagline, and unchanged button group form one centered vertical composition.
+- Winter Beastiary keeps six horizontally scrollable tabs in Tank, Assassin, Heavy, Ranger, Support, Agile order. Wide viewports retain the category's three-card row; portrait browses those same creatures through a horizontal swipe carousel.
+- Collection cards fill the available collection height up to a viewport-relative cap; their 4:5 widths derive from height, and the centered group uses a compact height-proportional maximum width.
+- Collection cards preserve existing Nine Chronicles artwork, prefer each creature's registered Spine idle motion, and show only name plus unchanged combat stats in a content-sized information shelf anchored to the card bottom, visibly separate from the full-card character layer.
+- Collection card height fills the available card row up to a portrait-viewport cap; its width is auto-derived from the locked 4:5 ratio, with no fixed card-width percentage.
+- How to Play describes the current six-pair/10-second memory phase, strict turn alternation, recruiting, automated battle, and Block/Parry/Dodge/Counter.
+- Standalone Back controls use a safe-area-aware bottom-left anchor; where a page also has a primary action, both controls share one bottom row with Back left, primary right, and consistent sizing. Existing audio and reduced-motion settings remain the only Settings controls.
+- The saved reduced-motion preference and the operating system's reduced-motion preference both shorten CSS and scripted recruitment transitions without changing gameplay timing.
+- Shared spacing decisions use the layout scale (`--space-1` through `--space-11`) or named responsive page-gutter tokens; shape-radius tokens are reserved for corner radii, not reused as padding or gaps.
+- Portrait layout uses the native dynamic viewport and portrait-sized container breakpoints; Spine canvases live inside their targets and receive no orientation transforms.
+- Keep every screen within the available viewport height; constrain long collection and reading content to internal scroll areas.
+- Arrange Your Squad fills the available viewport with player/AI columns only in wide landscape layouts; portrait layouts, including tablet portrait, stack team sections. Each player card groups dedicated art and separate name/role/stats/controls panels, without nested scrolling.
+- Lineup rows adapt to team size: one or two members use centered tracks, three form one balanced row on narrow viewports, and the final row is centered for four or five members. A single wide-screen fighter card uses adjacent artwork and information zones.
+- A successful match alone starts a five-stage recruitment animation with the approved cubic-bezier curve and one-second spans; cards merge into a creature that joins the responsive Home-left/Away-right lineup, while inputs stay locked until completion.
+- Preserve existing game behavior and user settings when making infrastructure repairs.
+- Match board: six unique creature pairs, twelve cards in a 3 × 4 grid, with a ten-second shared memorisation phase.
+- Core memory and battle gameplay use a shared Three.js scene with a 2D illustrated coliseum backdrop, restrained arena floor treatment, and upright proportional 2D character artwork. Memory positions are flat, raycast-selectable floor markings with a clear boundary; the 12 unchanged card indices lay out in four columns on wide viewports and three columns on portrait screens. Memory board scale and board-character scale are independent of battle-fighter size.
+- The established Vite/React navigation shell and inline game-state engine remain the project architecture; the 2.5D world module initializes before navigation is exposed, and character art completes loading before the local memorisation clock starts.
+- Every completed selection attempt changes the active player; a successful match does not grant an extra turn.
+- Modes are AI, two-player local, and genuine online room multiplayer through Agent8 GameServer.
+- Online hidden card identities are not included in public room state; server functions validate the active account and card availability.
+- Existing creature stats, role synergies, automated combat, and Block/Parry/Dodge/Counter remain in use.
+- The VARCO score and synthesized event effects share persistent mute/master/music/SFX controls.
+- Creature portraits resolve through a replaceable `CREATURE_ART` map so future sprites and images can be swapped without changing combat data or rules.
+- Nine Chronicles roster tags and archetypes are an approved fixed mapping: three creatures per each of Tank, Assassin, Heavy, Ranger, Support, and Agile.
+- The ordered client/server roster contains 18 unique asset tags; each match samples six different creatures from it to create six pairs.
+- Successful pairs only trigger a five-stage creature recruitment sequence: coordinated card shake, merge, emergence, responsive travel, and settling. Each stage uses a one-second span with `cubic-bezier(0.31, 0.00, 0.00, 1.00)`; Home is left, Away is right, and turn/input resolution waits for the animation.
+- Existing stat baselines remain unchanged; where the previous two-member role roster lacked a third member, that role's established baseline is reused rather than adding new abilities or tuning.
+- Spine runtime version is fixed at 4.1.24; use exact motion names from the pulled character manifest and keep PNG/WebP assets unmodified.
+- The Neko Boy Demon Armor pack entry notes reconstructed shared hair/facial parts; retain that provenance and visually review its default pose in preview.
+- All creature art uses `CHARACTER_SCALING`: visible-alpha bounds, a shared reference height/baseline, proportional scaling, and optional per-tag `normalization.scale` adjustments.
+- Keep the character collection screen and registry accessible; the main menu itself contains no displayed creature lineup.
+- Active match exits require confirmation; final local and online results expose Replay and Main Menu actions, with Replay creating a fresh match while preserving mode settings.
+- Mobile uses native portrait orientation with no forced landscape lock or rotated viewport emulation; layouts respond to the actual dynamic viewport and safe areas.
+- The Character Collection menu route remains available; only the decorative main-menu portraits are removed.
+- Do not modify `.agent8.lock`; it is managed by the platform.
+- The temporary complete-project download control is shown only in the Vite development preview. Its same-origin middleware streams the existing verified ZIP from private temporary storage; never copy it into public assets or expose it in a production build.

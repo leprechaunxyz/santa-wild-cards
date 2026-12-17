@@ -1,0 +1,38 @@
+{
+  "id": "santas-wild-cards",
+  "name": "Santa's Wild Cards",
+  "version": 1,
+  "palette": {
+    "primary": "#76BDE7",
+    "secondary": "#1C3653",
+    "background": "#081426",
+    "surface": "#142A43",
+    "text": "#E3EDF6",
+    "accent": "#59D6E5"
+  },
+  "font": {
+    "heading": "Cinzel",
+    "body": "Inter",
+    "imports": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    ]
+  },
+  "shape": {
+    "radius": {
+      "button": 10,
+      "card": 12,
+      "input": 8
+    },
+    "button": {
+      "style": "filled"
+    }
+  },
+  "forbidden": {
+    "words": [],
+    "replacements": {},
+    "elements": []
+  },
+  "ip": {
+    "maplestory": false
+  }
+}

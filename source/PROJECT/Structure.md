@@ -1,0 +1,30 @@
+# Project Structure
+
+- `index.html` — existing game engine and single-player/local/online state flow; consumes the replaceable `CREATURE_ART` map, memory rules, battle simulation, intervention controls, confirmed exits, and routes existing game state into the 2.5D memory and battle scenes without changing turn or combat rules.
+- `src/collection.jsx` — reusable assetTag-keyed React `CreatureCard` component, category tabs, and portrait swipe carousel; each card's relative transparent Global Stack separates the full-card Character Stack from the content-sized, bottom-anchored Information Stack with its own backing and divider.
+- `src/navigation.jsx` / `src/navigation.css` — reusable React page navigation with hash/history state, pre-paint route handoff to the inline game screens, centered main menu, three-mode chooser with exclusive remembered selection states, AI setup with distinct selection states and a balanced Back/Start footer, and dedicated Local/Online Duo pages.
+- `vite.config.js` — development-preview-only private download middleware that streams the existing verified project ZIP from its private temporary storage; it is not added to the production build or public assets.
+- `src/frostbound.css` — shared viewport-constrained layouts, common spacing scale, tab/card presentation, settings and rules, memory, battle, results, and winter effects.
+- `src/recruitment.css` — Arrange Your Squad responsive layouts, shared spacing tokens, landscape-only player/AI columns, portrait-stacked tablet/mobile teams, team-count-aware lineup tracks, centered partial rows, bottom-action alignment, Home/Away squad stages, and recruitment animation presentation.
+- `src/theme/theme.css` / `src/theme/theme.json` — Santa's Wild Cards winter-holiday theme tokens, typography, and shared component styling.
+- `src/network.jsx` — GameServer 2.x connection bridge, matchmaking invocation, and room-state subscription (subscribes only after `rsConnected`).
+- `src/winter-world.js` / `src/winter-world-core.js` / `src/winter-world-memory.js` — startup-gated Three.js scene, 2D illustrated coliseum panorama, viewport-oriented memory layout with independent board/board-character multipliers, proportion-preserving billboards, adaptive portrait/wide battle positioning, and memory recruitment integration.
+- `src/creature-scaling.js` / `src/winter-world.css` — alpha-bound still normalization and a half-scale character treatment on the flat HTML memory fallback, preserving its original aspect ratio and baseline.
+- `src/winter-world-art.js` — programmatically painted CanvasTexture illustration for the winter coliseum backdrop.
+- `src/winter-world.css` — 3D memory-stage and battle-world canvas sizing plus 2D battle-character overlay positioning.
+- `public/manifest.webmanifest` — installed-app display and native portrait orientation preference.
+- `src/audio.js` — VARCO score playback, persistent music/ambience levels, and per-scene ambient tone changes.
+- `src/assets.json` — registered VARCO score plus the 18 approved Nine Chronicles tags and validated still/Spine paths.
+- `src/creature-registry.js` — 18 indexed creature records, preserving the six role mappings, current stat baselines, and asset URLs.
+- `src/creature-scaling.js` — shared nontransparent-alpha measurement/cache, proportional square-frame fit, ground baseline, per-tag scale adjustment, board-fallback scale multiplication, dedicated large Collection preview scaling, and live tuning refresh.
+- `src/spine-loader.js` / `src/spine-runtime.js` — on-demand Spine 4.1.24 startup for two battle surfaces and three reusable Collection previews, with metadata-driven loading and registered idle/attack/hit/die motions.
+- `public/library/characters.json` and `public/library/characters/` — only the 18 approved Nine Chronicles entries and their downloaded stills, atlas pages, skeletons, and referenced part textures.
+- `public/library/character-loader.js` — pack loader included with the selected asset set.
+- `public/library/SPINE-RUNTIME-LICENSE.txt` — required Spine runtime license notice.
+- `PROJECT/NineChronicles.md` — marker and exact in-use 9C asset tags.
+- `src/locales/en.json` — player-facing English UI labels, including Arrange Your Squad headings and accessible move-control descriptions.
+- `server/src/server.ts` — authoritative online matchmaking, room memory rules, accepted card actions, and battle/intervention resolution.
+- `server/test/server.test.ts` — server rules verification.
+- `package.json` — Vite scripts, React navigation, GameServer bridge, Three.js world rendering, and Spine runtime pinned to 4.1.24 with matching core override.
+- `PROJECT/` — handoff documentation.
+- `.agent8.lock` — platform-managed project identity; never modify.

@@ -1,0 +1,148 @@
+.winter-world-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+#grid.world-memory-fallback {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--board-gap, 12px);
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+#mt #grid.world-memory-fallback {
+  max-width: none;
+  max-height: none;
+}
+
+#mt #grid.world-memory-fallback {
+  max-width: none;
+  max-height: none;
+}
+
+#grid.world-memory-fallback .tile {
+  border: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-surface) 30%, transparent);
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+#grid.world-memory-fallback .tile::before { content: none; }
+#grid.world-memory-fallback .tile.sel { border-color: var(--color-text); background: color-mix(in srgb, var(--color-secondary) 70%, transparent); box-shadow: 0 0 0 1px var(--color-text); }
+#grid.world-memory-fallback .tile.up { background: color-mix(in srgb, var(--color-primary) 22%, transparent); }
+#grid.world-memory-fallback .tile.done { opacity: .18; }
+
+.world-assets-loading {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-background) 64%, transparent);
+  color: var(--color-text);
+  font-size: clamp(14px, 2.4cqh, 20px);
+  letter-spacing: .18em;
+  pointer-events: none;
+}
+
+.scr.screen-world-memory.world3d-ready > #mt {
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.scr.screen-world-memory.world3d-ready #mt #grid {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  touch-action: none;
+}
+
+.scr.screen-world-memory.world3d-ready #coll { display: none; }
+.scr.screen-world-memory.world3d-ready .top,
+.scr.screen-world-memory.world3d-ready #banner { position: relative; z-index: 1; }
+
+#arena.world-battle-stage {
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.scr:has(#arena.world-battle-stage) > #bt {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+#arena.world-battle-stage::before,
+#arena.world-battle-stage::after { display: none; }
+#arena.world-battle-stage > .winter-world-canvas { border-radius: inherit; pointer-events: none; }
+#arena.world-battle-stage #tele { z-index: 10; }
+
+#arena.world-battle-stage .fig {
+  z-index: 5;
+  right: auto;
+  bottom: auto;
+  max-width: 42%;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 1px 5px color-mix(in srgb, var(--color-background) 82%, transparent);
+}
+
+#arena.world-battle-stage .fig .box {
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#arena.world-battle-stage .fig .hp { border-color: var(--color-accent); }
+#arena.world-battle-stage .fig .sp { width: var(--world-sprite-size, 100px); height: var(--world-sprite-size, 100px); min-height: 0; aspect-ratio: 1; }
+#arena.world-battle-stage .fig .sp img { width: 100%; height: 100%; object-fit: contain; }
+
+@container game-window (max-width: 600px) {
+  .scr.screen-world-memory.world3d-ready #mt #grid { min-height: 0; }
+  #arena.world-battle-stage .fig { max-width: 48%; }
+}
+
+@container game-window (orientation: portrait) {
+  #grid.world-memory-fallback {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: var(--board-gap, 12px);
+    padding: 0;
+  }
+}
