@@ -2,54 +2,42 @@
 
 **Last recorded:** 2026-12-17  
 **Status:** Prototype only; not release-ready.  
-**Source of truth:** [Notion specification](https://app.notion.com/p/4260395a75c6818ca1b5e44a8b332d2d) and [PROJECT_SPEC.md](PROJECT_SPEC.md).
+**Source of truth:** [Notion specification](https://app.notion.com/p/4260395a75c6818ca1b5e44a8b332d2d), [PROJECT_SPEC.md](PROJECT_SPEC.md), and [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md).
 
 ## Repository baseline
+- Repository: `leprechaunxyz/santa-wild-cards`, default branch `main`.
+- Root contains `README.md`, preserved `SantaWildCards-source.zip` (12,315,517 bytes), and `docs/`.
+- The ZIP is the only application-source artifact visible in the repository tree. No extracted application source tree is currently committed.
+- ZIP binary contents have not yet been inspected in this execution environment. No source code has been modified.
 
-Initial inspection found:
-- `README.md` — placeholder title only.
-- `SantaWildCards-source.zip` — 12,315,517-byte source archive.
+## Mandatory UI constraints (added 2026-12-17)
+- No global/page top bar combining a title and tagline, on the homepage or any other page.
+- No homepage promotional/statistical count block such as "5 Draft Rounds, 5 Creatures" or equivalent invented slogans.
+- Read repository documentation and relevant source before every build/change.
+- Record decisions, progress, issues, resolutions, tests, and remaining work in GitHub.
 
-The source archive is being preserved. It may contain the original application source and should be inspected before any replacement or deletion. No repository-wide deletion was performed.
+## Existing ChatGPT preview prototype (UI Revision 05)
+A ChatGPT AppBlock prototype was previously emitted. It is not the repository application source and is not a verified or deployed build.
 
-## Latest ChatGPT preview prototype (UI Revision 05)
-
-A fresh AppBlock prototype was emitted in ChatGPT as a UI iteration. It is not yet the repository's verified application source and has not been deployed to Verse8.
-
-### UI items represented in the prototype
-- Home menu and Level Select.
-- First 20 levels only; no pagination.
-- Red bottom-left Back buttons on Level Select, How to Play, and Settings.
-- Scrollable Settings content.
-- Square numbered trace layout.
-- 3–2–1 pre-start countdown followed by a green-to-red three-second bar.
-- Screen transition and interaction animations.
-
-### Known incomplete or unverified behaviour
-- Real 3D Santa hand and production creature assets are absent.
+Known prototype limitations:
+- Real 3D Santa hand and production creature assets absent.
 - Draft race is not a true synchronized player-vs-AI tracing race.
 - Trace input is point hit-testing, not continuous ordered path tracing with maze-wall collision.
-- Trace route rendering and maze corridors need alignment/validation.
 - Timer pause/resume does not preserve exact remaining state.
-- Battle is a placeholder interaction, not stat-driven combat simulation.
+- Battle is a placeholder, not stat-driven combat simulation.
 - AI lineup is not independently optimized.
-- Results/progression are not yet derived from actual five-matchup combat outcomes.
-- Audio sliders/preferences are UI state only; playback engine/assets are not connected.
+- Results/progression are not derived from actual five-matchup combat outcomes.
+- Audio controls are UI state only; playback engine/assets are not connected.
 - Not tested on Verse8 deployment or real devices.
 
-These are known limitations of the ChatGPT preview prototype, not assertions about the contents of the ZIP archive.
+These are prototype limitations, not claims about the contents of the source ZIP.
 
-## Required next engineering sequence
-
-1. Inspect and inventory the preserved ZIP archive and establish the actual source tree/build system.
-2. Compare the archive's code against PROJECT_SPEC.md before editing.
-3. Establish a working, reproducible local/build preview from the actual source.
-4. Implement and test deterministic game rules separately from UI.
-5. Implement true timed draft race and maze path validation.
-6. Implement independent AI lineup, automatic battle, stat-derived results, and sequential progression.
-7. Integrate real assets and audio only when available; track missing production assets explicitly.
-8. Verify mobile/browser behaviour and Verse8 zero-cost deployment constraints.
+## Next required engineering steps
+1. Extract and inspect the preserved ZIP; inventory its source tree and build scripts.
+2. Compare actual code against PROJECT_SPEC.md and DEVELOPMENT_RULES.md.
+3. Establish a reproducible build/preview from the actual application source.
+4. Implement and test game rules, tracing race, AI lineup, automatic battle, results, and progression.
+5. Verify responsive behaviour and zero-cost Verse8 deployment constraints.
 
 ## Verification policy
-
-A feature is **implemented** only when code exists. It is **verified** only when a reproducible test or direct execution confirms it. A visual placeholder, clickable mock, or saved preference is not proof of a working gameplay/audio system.
+Implemented means code exists. Verified means a reproducible test or direct execution confirms it. A visual mock, clickable placeholder, or saved UI state is not proof of a working system.
