@@ -1,0 +1,41 @@
+name: Import preserved application source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-source-archive.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Extract original archive without altering it
+        run: |
+          test -f SantaWildCards-source.zip
+          mkdir -p source
+          unzip -q SantaWildCards-source.zip -d source
+          test "$(find source -type f | wc -l)" -gt 0
+          echo "Extracted files: $(find source -type f | wc -l)"
+      - name: Publish extracted source on its own branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch source-import
+          rm -rf source
+          unzip -q SantaWildCards-source.zip -d source
+          git add source
+          if git diff --cached --quiet; then
+            echo "No extracted-source changes."
+          else
+            git commit -m "Import application source from preserved archive"
+            git push origin source-import
+          fi
