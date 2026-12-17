@@ -51,3 +51,12 @@ All entries are append-only. Record the date, source revision, files changed, be
 - Reconciled latest dated Notion UI revision: current Level Select displays Levels 1–20 only with no pagination/page labels, while the underlying campaign remains 50 sequential levels. This latest revision supersedes the older pagination note for the current UI.
 - Retained approved later overrides: animated 2D Santa hand; maze corridor itself is the trace path; no route overlay or numbered nodes.
 - Verification: requirements and design direction logged only. UI redesign and visual QA have not yet been completed; no production build/deployment claimed.
+
+
+## 2026-12-17 — Critical user correction: no Prepare to Trace button
+- User clarified exact intended round choreography. Previous prototype's manual “PREPARE TO TRACE” button is incorrect and must be removed.
+- Required sequence: round starts → 2D Santa hand deals cards → cards naturally slide in and settle → bottom trace panel automatically slides up to ~40% viewport height → maze appears with Point 1 and Point 2 → player continuously traces through corridors.
+- No manual gate, no Start Trace/Prepare to Trace button, and no tap-to-continue between deal and maze.
+- Only Point 1 and Point 2 are labelled endpoints; no intermediate numbered nodes, route overlay, dashed path, or separate solution path. Corridors define valid movement; walls reject it.
+- Countdown/challenge begins automatically as part of the transition. Mobile touch drag is required.
+- Saved to the Notion source-of-truth page and copied here to the GitHub spec. Implementation remains to be applied and tested.
