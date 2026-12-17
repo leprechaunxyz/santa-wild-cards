@@ -49,3 +49,11 @@ Implemented means code exists. Verified means a reproducible test or direct exec
 - Prohibited: separate route overlay, dashed path over the maze, floating numbered-node sequence, or tracing a graphic that is not the maze corridor.
 - Required validation: continuous finger/pointer movement must remain inside the maze corridor; walls define invalid movement. Keep the timed player-vs-AI race and winner-first creature pick.
 - Current prototype is still not a verified implementation. This correction is documented; the faulty preview has not yet been replaced or tested.
+
+
+## User-approved revision — 2D hand and rebuilt preview (2026-12-17)
+- User explicitly replaced the previous 3D Santa hand requirement with an animated 2D Santa hand that deals/throws the two creature cards.
+- Preserve the previously recorded maze correction: the corridor itself is the path; no separate route overlay or floating numbered nodes. Continuous pointer/touch movement is constrained by corridor connectivity and walls.
+- Rebuild the ChatGPT preview with the approved staged deal/countdown/trace choreography and the broader agreed game flow.
+- Current verification state at documentation update: requirements recorded; new preview still being authored. No production source build, Verse8 test, or deployment claimed.
+- Discord logging: no connected Discord messaging integration was discoverable in this session; do not claim a Discord post.
