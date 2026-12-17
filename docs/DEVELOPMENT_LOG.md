@@ -21,3 +21,14 @@ All entries are append-only. Record the date, source revision, files changed, be
 - Attempted to retrieve the ZIP binary for extraction; the available GitHub/web fetch path did not provide a downloadable binary in this execution environment.
 - No application source was changed; no build or runtime verification was possible. The source archive remains preserved.
 - Blocker: need ZIP bytes available in a file-capable execution environment to inspect/extract the actual application before building. Do not substitute a speculative rewrite.
+
+
+## 2026-12-17 — Binary access and extraction workaround
+- Re-read README, PROJECT_SPEC, IMPLEMENTATION_STATUS, DEVELOPMENT_LOG, DEVELOPMENT_RULES, and WORKING_AGREEMENT before proceeding.
+- Verified the repository is public and confirmed the ZIP blob SHA and exact archive size from the Git tree.
+- Successfully retrieved the ZIP through `fetch_file(encoding=base64)`; this proves the archive is readable from GitHub, but the returned payload cannot be passed from the connector execution environment into the local container filesystem.
+- Created the isolated `source-import` branch and committed `.github/workflows/import-source-archive.yml` to extract the archive without altering the original.
+- Checked the commit's workflow runs and repository Actions run list; both returned zero runs. The connector does not expose a workflow-dispatch action, so extraction is not yet triggered.
+- Tried the raw GitHub download route; the web/container bridge rejected the binary URL.
+- Outcome: archive bytes are retrievable through the connector, but not yet extractable in this environment. No application files were changed and no build or preview is claimed.
+- Remaining blocker: a working binary handoff or workflow execution path. Preserve the archive and do not substitute a new skeleton.
