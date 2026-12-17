@@ -168,3 +168,44 @@ This clarification supersedes any interpretation of the trace challenge as a sep
 - The hand must enter the play area and visibly deal/throw the two face-up creature cards onto the table. It is an animated 2D visual element, not a static emoji/icon.
 - Preserve the sequential choreography: round announcement → 2D hand deals both cards → cards settle/reveal → trace panel slides up → 3–2–1 → timed trace.
 - This later explicit user instruction supersedes the earlier 3D-hand requirement.
+
+
+## 16. Game UI art direction — Notion BID LINE references adapted to winter fantasy (2026-12-17)
+
+The supplied Notion screenshots are the visual reference basis. They show a dark, atmospheric, full-screen game composition with a strong central focal area, layered ornamental framing, dramatic scene lighting, prominent character/creature art, compact but readable HUD information, and large tactile controls. Adapt the visual language; do not copy auction branding, auction mechanics, labels, coins, bids, or wooden materials.
+
+### Global visual direction
+- Design every screen as a scene inside one cohesive winter-fantasy game world, not as a website page or dashboard.
+- Use deep midnight/navy/charcoal environments, cold ice and frosted-metal frames, restrained warm gold/brass accents, and controlled seasonal reds. Snow/ice replaces the reference's wood surfaces.
+- Use layered dimensional borders, carved/bevelled edges, inset highlights, directional shadows, ambient scene lighting, and clear foreground/midground/background separation. Avoid thin one-pixel outlines, flat generic cards, dashboard tiles, and random decorative clutter.
+- Preserve a strong central focal point and a clear visual hierarchy. Gameplay arena/action takes priority over navigation chrome.
+- Creature artwork must be a major visual element. Stats should be integrated into designed game panels with readable labels and consistent semantic colour, not presented as a web data table.
+- Controls must look and behave like tactile game objects: substantial tap targets, clear idle/hover/pressed/disabled states, physical depth, and meaningful feedback.
+- Maintain mobile-first readability and safe touch areas. Do not shrink important controls to fit a desktop-style layout.
+
+### Screen composition
+- No persistent website header or global branding strip on any screen.
+- Home menu retains its already-approved composition and sizing; remove only the prohibited global header.
+- Level Select, Settings, How to Play, Draft, Lineup, Battle, and Results are in-world game screens with scene-specific composition and transitions.
+- Gameplay-only HUD information appears only during gameplay and is integrated into the scene. Do not show level/round/score/pause HUD on the home menu.
+- Settings is a complete in-game menu with functional master/music/SFX controls and mute. How to Play is an illustrated field guide, not a documentation article.
+- Back navigation is a dimensional red game button at bottom-left on Level Select, How to Play, and Settings.
+- Latest dated UI revision: expose Levels 1–20 only in the current Level Select prototype; no previous/next pagination controls and no page/count labels. Campaign design remains 50 sequential levels; do not expose Levels 21–50 in this current screen until explicitly revised.
+
+### Motion and staging
+- Motion is part of the interface language: use anticipation, purposeful entrances, staggered reveals, follow-through, and deliberate holds. Motion must communicate state and focus, not decorate randomly.
+- Keep a coherent spatial world across transitions; prefer object-led hand-offs and scene transitions over unrelated web-style page fades.
+- Respect reduced-motion preferences where supported; keep input and state changes immediate and reliable.
+
+### Gameplay-specific constraints retained
+- The 2D animated Santa hand deals the pair of creature cards; this supersedes the historical 3D-hand requirement.
+- Card deal and settle precede trace-panel entrance; then automatic 3–2–1 and timed maze challenge.
+- The maze corridor itself is the route. No separate route overlay, floating numbered nodes, or independent path graphic.
+- Preserve five draft rounds, player/AI first-pick logic, lineup arrangement, alternating automatic battle, and sequential campaign progression.
+
+### Explicitly rejected visual approaches
+- Website header/navigation bar, web-dashboard layout, generic settings forms, article-style instruction page.
+- Flat outlined boxes, generic rounded information cards, thin one-pixel borders, or unlayered buttons.
+- Auction-specific visual language or mechanics copied from BID LINE references.
+- Random snowflake/particle clutter or fake decorative effects that obscure the scene.
+- Reintroducing the old numbered route overlay or 3D hand.
