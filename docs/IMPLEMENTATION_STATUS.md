@@ -41,3 +41,11 @@ These are prototype limitations, not claims about the contents of the source ZIP
 
 ## Verification policy
 Implemented means code exists. Verified means a reproducible test or direct execution confirms it. A visual mock, clickable placeholder, or saved UI state is not proof of a working system.
+
+
+## User correction recorded — trace maze presentation (2026-12-17)
+- The recent ChatGPT draft preview used a numbered polyline over a maze background. This is incorrect and rejected by the user.
+- Required mechanic: the maze corridor itself is the route. The player navigates/traces continuously through the corridor from entrance to exit.
+- Prohibited: separate route overlay, dashed path over the maze, floating numbered-node sequence, or tracing a graphic that is not the maze corridor.
+- Required validation: continuous finger/pointer movement must remain inside the maze corridor; walls define invalid movement. Keep the timed player-vs-AI race and winner-first creature pick.
+- Current prototype is still not a verified implementation. This correction is documented; the faulty preview has not yet been replaced or tested.
