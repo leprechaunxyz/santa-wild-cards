@@ -24,7 +24,7 @@ The former Recall Duel memory-matching concept is superseded. Do not reintroduce
 ## 3. Mandatory draft choreography
 
 1. Prominent animated round-start announcement.
-2. A real 3D Santa hand enters and physically deals/throws two face-up creature cards. Do not fake this with emoji, flat icons, SVG hands, or CSS.
+2. An animated 2D Santa hand enters and physically deals/throws two face-up creature cards. Use a designed 2D hand illustration/asset with a convincing motion sequence; do not use emoji or a static hand icon.
 3. Cards land, settle, and reveal identity and stats.
 4. Only after cards settle, the trace panel visibly slides upward from below the play area.
 5. Trace panel occupies approximately the lower 40% of available screen without obscuring card faces or key stats.
@@ -132,7 +132,7 @@ Treat these as unapproved tuning proposals. Do not silently ship them as accepte
 ## 12. Acceptance gates
 
 - Complete five-round draft with correct race outcome and exactly one card per side per round.
-- Required staged deal/trace choreography, including real 3D hand asset or explicitly tracked dependency.
+- Required staged deal/trace choreography, including the animated 2D Santa hand choreography.
 - Ordered maze tracing with collision/path validation and synchronized three-second timer.
 - Correct five-creature lineups, independently generated AI lineup, and deterministic combat simulation.
 - Alternating attack cadence, stat-derived damage, defeat/replacement, matchup wins, and sequential level unlock.
@@ -160,3 +160,11 @@ This clarification supersedes any interpretation of the trace challenge as a sep
 - The visual should read as one coherent maze puzzle, not a maze background with an unrelated trace path superimposed on it.
 - Preserve the timed challenge and AI race. The faster successful solver chooses a creature first.
 - Any numbered markers, if retained in a future revision, must be integrated into the maze's actual corridor/navigation design and must not create a separate overlaid route. Do not assume numbered waypoints are required without checking the latest user-approved direction.
+
+
+## 15. User-approved revision — 2D Santa hand (2026-12-17)
+
+- Replace the previously specified 3D Santa hand with a 2D animated Santa hand.
+- The hand must enter the play area and visibly deal/throw the two face-up creature cards onto the table. It is an animated 2D visual element, not a static emoji/icon.
+- Preserve the sequential choreography: round announcement → 2D hand deals both cards → cards settle/reveal → trace panel slides up → 3–2–1 → timed trace.
+- This later explicit user instruction supersedes the earlier 3D-hand requirement.
